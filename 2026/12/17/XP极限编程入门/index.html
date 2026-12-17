@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>XP 极限编程学习笔记 | 达芬桃的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="XP（extreme Programming） 概念：XP 是以 5 个价值观为驱动，用一组互相强化的工程实践，把”拥抱变化”落到日常编码里的敏捷开发纪律。 五个价值观： 沟通：面对面 简单 反馈：从代码、测试、客户、团队，持续获得反馈。 勇气：敢扔掉烂代码，敢只做今天需要的设计，敢对无谓的需求说不。 尊重：成员，代码的长期健康。   核心实践：计划：用户故事、小型发布、迭代规划、速率。管理：现场">
+<meta property="og:type" content="article">
+<meta property="og:title" content="XP 极限编程学习笔记">
+<meta property="og:url" content="https://yezhijiegeng.github.io/2026/12/17/XP%E6%9E%81%E9%99%90%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/index.html">
+<meta property="og:site_name" content="达芬桃的博客">
+<meta property="og:description" content="XP（extreme Programming） 概念：XP 是以 5 个价值观为驱动，用一组互相强化的工程实践，把”拥抱变化”落到日常编码里的敏捷开发纪律。 五个价值观： 沟通：面对面 简单 反馈：从代码、测试、客户、团队，持续获得反馈。 勇气：敢扔掉烂代码，敢只做今天需要的设计，敢对无谓的需求说不。 尊重：成员，代码的长期健康。   核心实践：计划：用户故事、小型发布、迭代规划、速率。管理：现场">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-17T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T12:07:42.817Z">
+<meta property="article:author" content="达芬桃">
+<meta property="article:tag" content="XP">
+<meta property="article:tag" content="TDD">
+<meta property="article:tag" content="前端测试">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="达芬桃的博客" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/plugin/bganimation/bg.css">
+
+  
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css" rel="stylesheet" type="text/css">
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <div class="outer">
+        <div class="widget-wrap mobile-header">
+  <h3 class="widget-title"></h3>
+  <div class="widget">
+    <img class="avatar" src="https://avatars0.githubusercontent.com/u/20333903?v=3&amp;s=460">
+    <h2 class="author">达芬桃</h2>
+    <h3 class="description"></h3>
+    <div class="count-box">
+      <a href="/archives"><div><strong>8</strong><br>文章</div></a>
+      <a href="/categories"><div><strong>1</strong><br>分类</div></a>
+      <a href="/tags"><div><strong>5</strong><br>标签</div></a>
+    </div>
+    <ul class="blog-link">
+     
+          <a href="/" title="Home">
+            <li>主页</li>
+          </a>
+        
+          <a href="/archives" title="Archives">
+            <li>归档</li>
+          </a>
+        
+          <a href="/categories" title="Categories">
+            <li>分类</li>
+          </a>
+        
+          <a href="/tags" title="Tags">
+            <li>标签</li>
+          </a>
+        
+    </ul>
+  </div>
+</div>
+
+        <section id="main"><article id="post-XP极限编程入门" class="wow slideInRight article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2026/12/17/XP%E6%9E%81%E9%99%90%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/" class="article-date">
+  <time class="post-time" datetime="2026-12-17T02:00:00.000Z" itemprop="datePublished">
+    <span class="post-month">12月</span><br/>
+    <span class="post-day">17</span>
+  </time>
+</a>
+   
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      XP 极限编程学习笔记
+    </h1>
+  
+
+        <div>
+          
+          
+              
+
+          
+        </div>
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <h1 id="XP（extreme-Programming）"><a href="#XP（extreme-Programming）" class="headerlink" title="XP（extreme Programming）"></a>XP（extreme Programming）</h1><ul>
+<li>概念：XP 是以 5 个价值观为驱动，用一组互相强化的工程实践，把”拥抱变化”落到日常编码里的敏捷开发纪律。</li>
+<li>五个价值观：<ol>
+<li>沟通：面对面</li>
+<li>简单</li>
+<li>反馈：从代码、测试、客户、团队，持续获得反馈。</li>
+<li>勇气：敢扔掉烂代码，敢只做今天需要的设计，敢对无谓的需求说不。</li>
+<li>尊重：成员，代码的长期健康。</li>
+</ol>
+</li>
+<li>核心实践：<br>计划：用户故事、小型发布、迭代规划、速率。<br>管理：现场客户、可持续节奏、每日站会、开放式工位<br>设计：简单设计、系统隐喻、spike 探针、重构<br>编码&#x2F;测试：TDD、结对编程、持续集成、集体代码所有权、编码标准、100% 单测覆盖。</li>
+</ul>
+<h2 id="xp-tdd-重构训练"><a href="#xp-tdd-重构训练" class="headerlink" title="xp: tdd+重构训练"></a>xp: tdd+重构训练</h2><pre><code class="language-js">// function addTwo(str)&#123; return  &#125;
+
+const DELIMITERS = /[,\n]/
+function parse(str)&#123;
+	const nums = str.split(DELIMITERS).map(Number);
+	const negatives = nums.filter(n =&gt; n&lt;0);
+	if(negatives.length)&#123;
+		throw new Error(`负数不允许：$&#123;negatives.join(&#39;,&#39;)&#125;`);
+	&#125;
+	return nums;
+&#125;
+function add(str)&#123; 
+	// return Number(str) 
+	// 中间有分隔符：
+	// return str.split(&#39;,&#39;).reduce((sum,n)=&gt;sum + Number(n),0)
+	// 换行也是分隔符
+	// return str.split(/[,\n]/).reduce((sum,n)=&gt;sum + Number(n),0)
+	// 重构：把分隔符语义提取出来
+	// return str.split(DELIMITERS).reduce((sum,n)=&gt;sum + Number(n),0)
+	// urn parseFloat(str).reduce((sum,n)=&gt; sum + n,0);
+	return parse(str).reduce((sum,n)=&gt;sum+n,0)
+&#125; 
+test(&#39;单个数字&#39;,()=&gt;expect(add(&#39;1&#39;)).toBe(1));
+test(&#39;两个数字相加&#39;,()=&gt; expect(add(&#39;1,2&#39;)).toBe(3))
+test(&#39;换行也是分隔符&#39;,()=&gt; expect(add(&#39;1\n2,3&#39;)).toBe(6));
+test(&#39;重构：把分隔符语义提取出来&#39;,()=&gt; expect(add(&#39;1\n2,3&#39;)).toBe(6));
+test(&#39;负数抛异常&#39;, () =&gt; &#123;
+  expect(() =&gt; add(&#39;-1&#39;)).toThrow(/负数/);
+&#125;);
+
+/* 要点：
+1. 先写测试，看它红（证明测试生效）
+2、写最笨的测试，让他绿。
+3、只在绿灯下重构。
+4、没坏味道就可跳过重构。（重构是选项，不是必须）
+*/
+</code></pre>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://yezhijiegeng.github.io/2026/12/17/XP%E6%9E%81%E9%99%90%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/" data-id="cmxrim5hz0003pg0j1qxqcvjv" class="article-share-link">分享</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/TDD/" rel="tag">TDD</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/XP/" rel="tag">XP</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%89%8D%E7%AB%AF%E6%B5%8B%E8%AF%95/" rel="tag">前端测试</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/17/hello-world/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          Hello World
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/09/actions/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">git actions</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title"></h3>
+  <div class="widget">
+    <h1 class="blog-title">达芬桃的博客</h1>
+    <h2 class="blog-subtitle">欢迎光临</h2>
+    <ul class="blog-link">
+     
+          <a href="/" title="Home">
+            <li>主页</li>
+          </a>
+        
+          <a href="/archives" title="Archives">
+            <li>归档</li>
+          </a>
+        
+          <a href="/categories" title="Categories">
+            <li>分类</li>
+          </a>
+        
+          <a href="/tags" title="Tags">
+            <li>标签</li>
+          </a>
+        
+    </ul>
+  </div>
+</div>
+
+  
+    <div class="widget-wrap">
+  <h3 class="widget-title"></h3>
+  <div class="widget">
+    <img class="avatar" src="https://avatars0.githubusercontent.com/u/20333903?v=3&amp;s=460">
+    <h2 class="author">达芬桃</h2>
+    <h3 class="description"></h3>
+    <div class="count-box">
+      <a href="/archives"><div><strong>8</strong><br>文章</div></a>
+      <a href="/categories"><div><strong>1</strong><br>分类</div></a>
+      <a href="/tags"><div><strong>5</strong><br>标签</div></a>
+    </div>
+
+
+
+    <div class="social-link">
+      
+        <a class="hvr-bounce-in" href="http://github.com/ShanaMaid" target="_blank" title="Github">
+          Github
+        </a>
+      
+    </div>
+
+    <div class="friend-link">
+      <h2>友情链接</h2>
+      
+        <a class="hvr-bounce-in" href="http://blog.shanamaid.top/" target="_blank" title="ShanaMaid">
+          ShanaMaid
+        </a>
+      
+    </div>
+  </div>
+</div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy;2025 - 2026 达芬桃<br>
+      由<a href="http://hexo.io/" target="_blank">Hexo</a>强力驱动 | 
+      主题-<a target="_blank" rel="noopener" href="https://github.com/ShanaMaid/hexo-theme-shana">Shana</a>
+      
+    </div>
+    
+  </div>
+</footer>
+    </div>
+    
+
+<script src="//apps.bdimg.com/libs/jquery/2.1.4/jquery.min.js"></script>
+<script src="//apps.bdimg.com/libs/wow/0.1.6/wow.min.js"></script>
+<script>
+new WOW().init();
+</script>   
+
+
+  
+<link rel="stylesheet" href="/plugin/fancybox/jquery.fancybox.css">
+
+  
+<script src="/plugin/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+  
+<link rel="stylesheet" href="/plugin/galmenu/GalMenu.css">
+
+  
+<script src="/plugin/galmenu/GalMenu.js"></script>
+
+  <div class="GalMenu GalDropDown">
+      <div class="circle" id="gal">
+        <div class="ring">
+          
+            <a href="/" title="" class="menuItem">首页</a>
+          
+            <a href="/tags" title="" class="menuItem">标签</a>
+          
+            <a href="/categories" title="" class="menuItem">分类</a>
+          
+            <a href="/archives" title="" class="menuItem">归档</a>
+          
+            <a href="/xxxxxxxxx" title="" class="menuItem">xxx</a>
+          
+            <a href="/xxxxxxx" title="" class="menuItem">xxxx</a>
+          
+        </div>
+        
+          <audio id="audio" src="#"></audio>
+        
+      </div> 
+</div>
+<div id="overlay" style="opacity: 1; cursor: pointer;"></div>
+  <script type="text/javascript">var items = document.querySelectorAll('.menuItem');
+    for (var i = 0,
+    l = items.length; i < l; i++) {
+      items[i].style.left = (50 - 35 * Math.cos( - 0.5 * Math.PI - 2 * (1 / l) * i * Math.PI)).toFixed(4) + "%";
+      items[i].style.top = (50 + 35 * Math.sin( - 0.5 * Math.PI - 2 * (1 / l) * i * Math.PI)).toFixed(4) + "%"
+    }</script>
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('body').GalMenu({
+      'menu': 'GalDropDown'
+    })
+  });
+</script>
+
+  <section class="hidden-xs"> 
+  <ul class="cb-slideshow"> 
+    <li><span>苟利</span></li> 
+    <li><span>国家</span></li> 
+    <li><span>生死以</span></li> 
+    <li><span>岂能</span></li> 
+    <li><span>祸福</span></li> 
+    <li><span>趋避之</span></li> 
+  </ul>
+</section>
+
+<script src="/js/script.js"></script>
+
+
+
+
+  </div>
+</body>
+</html>
