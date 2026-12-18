@@ -1284,7 +1284,7 @@ body {
   letter-spacing: 0px;
 }
 .article-header {
-  padding: 20px 20px 0;
+  padding: 48px 20px 0;
   text-align: center;
 }
 .article-title {
@@ -1376,6 +1376,9 @@ a.article-title:hover {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.4em;
   margin: 1.6em 20px;
+  padding: 4px 0 4px 16px;
+  border-left: 4px solid #6b69d6;
+  color: #999;
   text-align: left;
 }
 .article-entry blockquote footer {
